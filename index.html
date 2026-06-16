@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffd6e8" />
+  <title>레인보우 슬러시 가게: 퐁냥이와 코코의 비밀 레시피</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <!-- 16:9 무대 (작은 화면에서 자동 축소) -->
+  <div id="stage-wrap">
+    <div id="stage">
+
+      <!-- 배경 (두 겹: fade 전환용) -->
+      <div id="bg-layer">
+        <div class="bg-img" id="bg-a"></div>
+        <div class="bg-img" id="bg-b"></div>
+        <div id="dark-overlay"></div>
+        <div id="shine-overlay"></div>
+      </div>
+
+      <!-- 반짝임 파티클 -->
+      <div id="sparkle-layer"></div>
+
+      <!-- 캐릭터 -->
+      <div id="char-layer"></div>
+
+      <!-- 챕터 표시 -->
+      <div id="chapter-banner"><span id="chapter-text"></span></div>
+
+      <!-- 선택지 -->
+      <div id="choice-layer" class="hidden"></div>
+
+      <!-- 대화 영역 -->
+      <div id="dialogue-box" class="hidden">
+        <div id="name-box"><span id="name-text"></span></div>
+        <div id="text-area">
+          <p id="dialogue-text"></p>
+          <span id="next-arrow">▼</span>
+        </div>
+      </div>
+
+      <!-- 하단 컨트롤 버튼 -->
+      <div id="control-bar" class="hidden">
+        <button class="ctrl-btn" data-act="save"  aria-label="저장"><span class="ci">💾</span><span class="cl">저장</span></button>
+        <button class="ctrl-btn" data-act="load"  aria-label="불러오기"><span class="ci">📂</span><span class="cl">불러오기</span></button>
+        <button class="ctrl-btn" data-act="auto"  aria-label="자동"><span class="ci">▶</span><span class="cl">자동</span></button>
+        <button class="ctrl-btn" data-act="skip"  aria-label="스킵"><span class="ci">⏩</span><span class="cl">스킵</span></button>
+        <button class="ctrl-btn" data-act="log"   aria-label="기록"><span class="ci">📖</span><span class="cl">기록</span></button>
+        <button class="ctrl-btn" data-act="menu"  aria-label="메뉴"><span class="ci">☰</span><span class="cl">메뉴</span></button>
+      </div>
+
+      <!-- 시작 화면 -->
+      <div id="title-screen">
+        <div id="title-bg"></div>
+        <div id="title-inner">
+          <div id="title-art"></div>
+          <div id="title-buttons">
+            <button class="title-btn" id="btn-start">🍧 새로 시작</button>
+            <button class="title-btn" id="btn-continue">📂 이어 하기</button>
+          </div>
+          <p id="title-hint">아무 곳이나 눌러 주세요</p>
+        </div>
+      </div>
+
+      <!-- 메뉴 팝업 -->
+      <div id="menu-popup" class="popup hidden">
+        <div class="popup-card">
+          <h2>메뉴</h2>
+          <div class="popup-row"><label>글자 속도</label>
+            <input type="range" id="opt-textspeed" min="0" max="100" value="55" />
+          </div>
+          <div class="popup-row"><label>자동 넘김 속도</label>
+            <input type="range" id="opt-autospeed" min="0" max="100" value="50" />
+          </div>
+          <div class="popup-row"><label>음악 크기</label>
+            <input type="range" id="opt-bgmvol" min="0" max="100" value="70" />
+          </div>
+          <div class="popup-row"><label>소리</label>
+            <button id="opt-sound" class="toggle on">켜짐</button>
+          </div>
+          <div class="popup-actions">
+            <button class="menu-action" data-act="resume">계속하기</button>
+            <button class="menu-action" data-act="save">저장하기</button>
+            <button class="menu-action" data-act="load">불러오기</button>
+            <button class="menu-action" data-act="title">처음으로</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 대사 기록 팝업 -->
+      <div id="log-popup" class="popup hidden">
+        <div class="popup-card">
+          <h2>대사 기록</h2>
+          <div id="log-list"></div>
+          <div class="popup-actions">
+            <button class="menu-action" data-act="logclose">닫기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 토스트 알림 -->
+      <div id="toast" class="hidden"></div>
+
+    </div>
+  </div>
+
+  <audio id="bgm" loop></audio>
+  <audio id="bgm2" loop></audio>
+
+  <script src="gameScript.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

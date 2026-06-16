@@ -1,0 +1,16 @@
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Agent / Tool specific
+.claude/
+.omc/
+
+# OS files
+Thumbs.db
+.DS_Store
